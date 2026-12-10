@@ -1,5 +1,5 @@
-// donghive-scraper — scrape Donghive (donghive.vip) donghua catalog, search, detail, episodes & stream embeds.
-// Base: https://donghive.vip
+// donghive-scraper
+// Node.js donghua scraper for donghive.vip — catalog, search, detail, episodes & base64 embed resolver.
 // Author: Khinne
 
 import axios from 'axios';

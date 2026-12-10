@@ -1,32 +1,152 @@
-# donghive-scraper
+<div align="center">
 
-Scraper Node.js buat ambil katalog, detail, episode, dan link stream donghua dari donghive.vip.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:020c1b,50:0077b6,100:00b4d8&height=135&section=header&text=donghive-scraper&fontSize=42&fontColor=caf0f8&animation=fadeIn&fontAlignY=38&desc=Node.js%20Donghua%20Scraper%20%26%20Base64%20Embed%20Resolver&descSize=15&descAlignY=62&descColor=90e0ef" width="100%" alt="donghive-scraper banner" />
 
-## Install
+<a href="https://github.com/ImKhinne/donghive-scraper">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=2800&pause=1000&color=00b4d8&center=true&vCenter=true&width=460&lines=Ongoing+%26+Completed+Donghua+Catalog;Fast+Search+%26+Series+Metadata+Parser;Auto+Base64+Mirror+to+Embed+Resolver;Zero+API+Key+%E2%80%A2+Pure+ESM+Node.js" alt="typing" />
+</a>
+
+<br/>
+
+![Node.js ESM](https://img.shields.io/badge/Node.js-ESM-0077b6?style=for-the-badge&logo=nodedotjs&logoColor=00e5ff)
+![Axios + Cheerio](https://img.shields.io/badge/Axios_%2B_Cheerio-parser-00b4d8?style=for-the-badge&logo=npm&logoColor=020c1b)
+![Base64 Embed Resolver](https://img.shields.io/badge/Base64_Embed-Resolver-00e5ff?style=for-the-badge&logo=protodotio&logoColor=020c1b)
+![No API Key](https://img.shields.io/badge/No_API_Key-required-0077b6?style=for-the-badge&logo=key&logoColor=00e5ff)
+![License](https://img.shields.io/badge/License-MIT-00b4d8?style=for-the-badge&logo=opensourceinitiative&logoColor=020c1b)
+
+<br/>
+
+<img src="https://skillicons.dev/icons?i=js,nodejs,npm,linux,git,github&theme=dark" alt="tech stack" />
+
+</div>
+
+---
+
+## Overview
+
+`donghive-scraper` is a compact ESM module that pulls donghua data straight from
+**donghive.vip** — no API key, no tokens, just clean HTTP and a bit of HTML parsing.
+It gives you the catalog, search, series metadata, episode lists, and the actual
+playable embed links behind each mirror server.
+
+The site hides its players as base64 blobs inside `<option>` tags, so this module
+decodes them for you and hands back a tidy list of `{ host, embed }` servers
+(dailymotion, d.tube, odysee, morencius, and whatever else shows up).
+
+> It only reads the public pages. No login, no ads, no tracking, no billing.
+
+---
+
+## Project Structure
+
+```text
+donghive-scraper/
+├── donghive.js        # Scraper module (ESM exports)
+├── test.js            # Quick smoke test for every exported function
+├── package.json       # type: module + deps
+├── LICENSE            # MIT © ImKhinne
+├── .gitignore
+└── README.md
+```
+
+---
+
+## Quick Start
+
+**Requirements:** Node.js **18+** (uses native `fetch`/ESM, though the module itself runs on axios).
 
 ```bash
-npm i axios cheerio
+git clone https://github.com/ImKhinne/donghive-scraper.git
+cd donghive-scraper
+npm install
+node test.js        # runs all six functions against the live site
 ```
 
-## Pakai
+### Usage
 
 ```js
-import { ongoing, search, detail, episode, stream } from './donghive.js';
+import { ongoing, completed, search, detail, episode, stream } from './donghive.js';
 
-const list = await ongoing(1);
+// Browsing the catalog
+const fresh = await ongoing(1);
+const done = await completed(2);
+
+// Searching by title
 const found = await search('swallowed star');
-const info = await detail(found.results[0].slug);
-const eps = await episode(info.slug);
-const links = await stream(eps.episodes[0].url);
+console.log(found.results[0].slug);   // "swallowed-star"
 
-console.log(links.servers);
+// Full series metadata
+const info = await detail('swallowed-star');
+console.log(info.title, info.status, info.genres);
+
+// Episode list
+const eps = await episode('swallowed-star');
+console.log(eps.count);               // number of episodes
+
+// Resolve the real embed links for one episode
+const links = await stream(eps.episodes[0].url);
+links.servers.forEach((s) => console.log(s.host, s.embed));
 ```
 
-## Fungsi
+---
 
-- `ongoing(page = 1)` — katalog donghua ongoing
-- `completed(page = 1)` — katalog donghua completed
-- `search(query)` — cari judul
-- `detail(id)` — detail series (judul, poster, status, genre, sinopsis, dll)
-- `episode(id)` — daftar episode
-- `stream(episodeUrl)` — link embed tiap server (dailymotion, d.tube, odysee, dll)
+## Exported Functions
+
+| Function | Parameters | Description |
+|----------|------------|-------------|
+| `ongoing(page)` | `page` *(default `1`)* | Returns the ongoing donghua catalog for the given page. Each item has `title`, `slug`, `url`, `poster`, `type`, `status`. |
+| `completed(page)` | `page` *(default `1`)* | Same shape as `ongoing`, but for finished series. |
+| `search(query)` | `query` *(string, required)* | Searches series by title. Returns matching entries with `title`, `slug`, `url`, `poster`, and `genres`. |
+| `detail(id)` | `id` *(slug, required)* | Full series metadata: `title`, `poster`, `rating`, `status`, `type`, `network`, `synopsis`, `genres`. Throws if the series is missing. |
+| `episode(id)` | `id` *(slug, required)* | Episode list for a series: `number`, `title`, `url`, `date`, plus a `count`. |
+| `stream(episodeUrl)` | `episodeUrl` *(episode URL, required)* | Decodes the base64 mirror options into a `servers[]` array of `{ host, embed }`. |
+
+---
+
+## Sample Response
+
+A trimmed `search('swallowed star')` result:
+
+```json
+{
+  "query": "swallowed star",
+  "count": 14,
+  "results": [
+    {
+      "title": "Swallowed Star",
+      "slug": "swallowed-star",
+      "url": "https://donghive.vip/swallowed-star/",
+      "poster": "https://donghive.vip/wp-content/uploads/2025/02/swallowed-star-s4-169x300.webp",
+      "genres": ["Action", "Adventure", "Fantasy"]
+    }
+  ]
+}
+```
+
+And a `stream(...)` call for one episode:
+
+```json
+{
+  "title": "Jade Dynasty Episode 96 Subtitle Indonesia",
+  "url": "https://donghive.vip/jade-dynasty-episode-96-subtitle-indonesia/",
+  "servers": [
+    { "host": "geo.dailymotion.com", "embed": "https://geo.dailymotion.com/player/xtv3w.html?video=k5IbRzldV0CSrzNkl26" },
+    { "host": "play.d.tube", "embed": "https://play.d.tube/?v=4c68e05c-2842-4746-9a01-0961f361ec20" },
+    { "host": "morencius.com", "embed": "https://morencius.com/embed/bxutq65ebkn3" }
+  ]
+}
+```
+
+---
+
+## Notes
+
+- Mirror links can rotate per episode — always resolve them fresh with `stream()`.
+- Some mirrors (odysee) carry signed URLs that expire; grab them close to playback time.
+- The site is WordPress-backed, so pagination lives in `?page=` and order in `?order=`.
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:020c1b,50:0077b6,100:00b4d8&height=95&section=footer&animation=fadeIn" width="100%" alt="footer" />
+
+</div>
