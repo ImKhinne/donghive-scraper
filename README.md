@@ -2,23 +2,23 @@
 
 <img src="./assets/logo.svg" width="112" alt="donghive-scraper logo" />
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:020c1b,50:0077b6,100:00b4d8&height=135&section=header&text=donghive-scraper&fontSize=42&fontColor=caf0f8&animation=fadeIn&fontAlignY=38&desc=Node.js%20Donghua%20Scraper%20and%20Base64%20Embed%20Resolver&descSize=15&descAlignY=62&descColor=90e0ef" width="100%" alt="donghive-scraper banner" />
+<img src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:140e00,50:b45309,100:f59e0b&amp;height=135&amp;section=header&amp;text=donghive-scraper&amp;fontSize=42&amp;fontColor=fef3c7&amp;animation=fadeIn&amp;fontAlignY=38&amp;desc=Node.js%20Donghua%20Scraper%20and%20Base64%20Embed%20Resolver&amp;descSize=15&amp;descAlignY=62&amp;descColor=fbbf24" width="100%" alt="donghive-scraper banner" />
 
 <a href="https://github.com/ImKhinne/donghive-scraper">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=2800&pause=1000&color=00b4d8&center=true&vCenter=true&width=460&lines=Ongoing+%26+Completed+Donghua+Catalog;Fast+Search+%26+Series+Metadata+Parser;Auto+Base64+Mirror+to+Embed+Resolver;Zero+API+Key+%E2%80%A2+Pure+ESM+Node.js" alt="typing" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&amp;weight=500&amp;size=15&amp;duration=2800&amp;pause=1000&amp;color=f59e0b&amp;center=true&amp;vCenter=true&amp;width=460&amp;lines=Ongoing+%26+Completed+Donghua+Catalog;Fast+Search+%26+Series+Metadata+Parser;Auto+Base64+Mirror+to+Embed+Resolver;Zero+API+Key+%E2%80%A2+Pure+ESM+Node.js" alt="typing" />
 </a>
 
 <br/>
 
-![Node.js ESM](https://img.shields.io/badge/Node.js-ESM-0077b6?style=for-the-badge&logo=nodedotjs&logoColor=00e5ff)
-![Axios + Cheerio](https://img.shields.io/badge/Axios_%2B_Cheerio-parser-00b4d8?style=for-the-badge&logo=npm&logoColor=020c1b)
-![Base64 Embed Resolver](https://img.shields.io/badge/Base64_Embed-Resolver-00e5ff?style=for-the-badge&logo=protodotio&logoColor=020c1b)
-![No API Key](https://img.shields.io/badge/No_API_Key-required-0077b6?style=for-the-badge&logo=key&logoColor=00e5ff)
-![License](https://img.shields.io/badge/License-MIT-00b4d8?style=for-the-badge&logo=opensourceinitiative&logoColor=020c1b)
+![Node.js ESM](https://img.shields.io/badge/Node.js-ESM-b45309?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=fef3c7)
+![Axios + Cheerio](https://img.shields.io/badge/Axios_%2B_Cheerio-parser-f59e0b?style=for-the-badge&amp;logo=npm&amp;logoColor=140e00)
+![Base64 Embed Resolver](https://img.shields.io/badge/Base64_Embed-Resolver-fbbf24?style=for-the-badge&amp;logo=protodotio&amp;logoColor=140e00)
+![No API Key](https://img.shields.io/badge/No_API_Key-required-b45309?style=for-the-badge&amp;logo=key&amp;logoColor=fef3c7)
+![License](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge&amp;logo=opensourceinitiative&amp;logoColor=140e00)
 
 <br/>
 
-<img src="https://skillicons.dev/icons?i=js,nodejs,npm,linux,git,github&theme=dark" alt="tech stack" />
+<img src="https://skillicons.dev/icons?i=js,nodejs,npm,linux,git,github&amp;theme=dark" alt="tech stack" />
 
 </div>
 
@@ -151,6 +151,6 @@ And a `stream(...)` call for one episode:
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:020c1b,50:0077b6,100:00b4d8&height=95&section=footer&animation=fadeIn" width="100%" alt="footer" />
+<img src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:140e00,50:b45309,100:f59e0b&amp;height=95&amp;section=footer&amp;animation=fadeIn" width="100%" alt="footer" />
 
 </div>
