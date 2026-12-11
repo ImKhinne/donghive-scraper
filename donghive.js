@@ -1,6 +1,11 @@
-// donghive-scraper
-// Node.js donghua scraper for donghive.vip — catalog, search, detail, episodes & base64 embed resolver.
-// Author: Khinne
+/**
+ * donghive-scraper
+ * Node.js donghua scraper for donghive.vip.
+ * Catalog, search, series detail, episodes, and base64 mirror/embed resolver.
+ *
+ * @author Khinne
+ * @license MIT
+ */
 
 import axios from 'axios';
 import * as cheerio from 'cheerio';
@@ -40,14 +45,29 @@ async function catalog(status, page = 1) {
   return { page, status, results: cardList(data) };
 }
 
+/**
+ * Ongoing donghua catalog.
+ * @param {number} [page=1] Page number.
+ * @returns {Promise<{page:number,status:string,results:Array}>}
+ */
 export async function ongoing(page = 1) {
   return catalog('ongoing', page);
 }
 
+/**
+ * Completed donghua catalog.
+ * @param {number} [page=1] Page number.
+ * @returns {Promise<{page:number,status:string,results:Array}>}
+ */
 export async function completed(page = 1) {
   return catalog('completed', page);
 }
 
+/**
+ * Search series by title.
+ * @param {string} query Search term.
+ * @returns {Promise<{query:string,results:Array}>}
+ */
 export async function search(query) {
   if (!query) return { query, results: [] };
   const { data } = await http.get('/anime/', { params: { s: query } });
@@ -76,6 +96,11 @@ export async function search(query) {
   return { query, results };
 }
 
+/**
+ * Full series detail.
+ * @param {string} id Series slug or URL.
+ * @returns {Promise<object>} Title, poster, rating, status, type, network, synopsis, genres.
+ */
 export async function detail(id) {
   const slug = String(id).replace(BASE, '').replace(/^\/|\/$/g, '');
   const { data } = await http.get(`/${slug}/`);
@@ -110,6 +135,11 @@ export async function detail(id) {
   };
 }
 
+/**
+ * Episode list for a series.
+ * @param {string} id Series slug or URL.
+ * @returns {Promise<{id:string,count:number,episodes:Array}>}
+ */
 export async function episode(id) {
   const slug = String(id).replace(BASE, '').replace(/^\/|\/$/g, '');
   const { data } = await http.get(`/${slug}/`);
@@ -131,6 +161,11 @@ export async function episode(id) {
 }
 
 // Resolve stream embeds for an episode URL (the loader stores base64-encoded iframes in <option>).
+/**
+ * Resolves mirrors into playable embeds.
+ * @param {string} episodeUrl URL of the episode page.
+ * @returns {Promise<{title:string,url:string,servers:Array}>}
+ */
 export async function stream(episodeUrl) {
   const url = abs(episodeUrl);
   const { data } = await http.get(new URL(url).pathname);

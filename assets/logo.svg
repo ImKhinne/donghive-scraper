@@ -1,0 +1,7 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>donghive-scraper logo</title>
+  <path d="M128 16L225 72V184L128 240L31 184V72L128 16Z" fill="#020c1b"/>
+  <path d="M128 46L199 87V169L128 210L57 169V87L128 46Z" stroke="#00b4d8" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M112 96L160 128L112 160V96Z" fill="#caf0f8"/>
+  <path d="M92 174C100 168 108 168 116 174C124 180 132 180 140 174C148 168 156 168 164 174" stroke="#0077b6" stroke-width="7" stroke-linecap="round"/>
+</svg>

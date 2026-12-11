@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./assets/logo.svg" width="112" alt="donghive-scraper logo" />
+
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:020c1b,50:0077b6,100:00b4d8&height=135&section=header&text=donghive-scraper&fontSize=42&fontColor=caf0f8&animation=fadeIn&fontAlignY=38&desc=Node.js%20Donghua%20Scraper%20and%20Base64%20Embed%20Resolver&descSize=15&descAlignY=62&descColor=90e0ef" width="100%" alt="donghive-scraper banner" />
 
 <a href="https://github.com/ImKhinne/donghive-scraper">
@@ -41,9 +43,11 @@ decodes them for you and hands back a tidy list of `{ host, embed }` servers
 
 ```text
 donghive-scraper/
+├── assets/
+│   └── logo.svg       # Custom brand mark (hexagon + play + wave)
 ├── donghive.js        # Scraper module (ESM exports)
 ├── test.js            # Quick smoke test for every exported function
-├── package.json       # type: module + deps
+├── package.json       # type: module + deps + test script
 ├── LICENSE            # MIT © ImKhinne
 ├── .gitignore
 └── README.md
